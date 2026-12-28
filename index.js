@@ -1,8 +1,14 @@
 // ══════════════════════════════════════════════════════════════
-// EcomModa — Order SKU Barcode Printer Worker (v1.3.1)
-// skills: worker-builder v3.8.0 · constants v3.1.0 ·
-//         shopify-graphql-helper v1.1.0 — 24-09-2026
+// EcomModa — Order SKU Barcode Printer Worker (v1.4.0)
+// skills: worker-builder v3.8.0 · constants v6.5.0 ·
+//         shopify-graphql-helper v3.4.0 — 27-12-2026
 // ══════════════════════════════════════════════════════════════
+//
+// v1.4.0 (27-12-2026) — Shopify Admin API 2026-01 → 2026-10 (`API_VERSION` بس ·
+//   `ecommoda-constants` §1 · `shopify-graphql-helper` v3.4.0 §1B). 5 مستندات GraphQL
+//   اتفحصوا على سكيما 2026-10 — كلهم سليمين، وفلاتر `sku:`/`barcode:` على
+//   `productVariants` اتجرّبت قراءة حية. 🟡 `ProductVariant.barcode` deprecated على
+//   2026-10 (بيرجّع أول باركود بس) — **متساب عن قصد**، الهجرة لـ `barcodes` مش شرط للـ bump.
 //
 // v1.3.1 — صفر تعديل منطق تشغيلي. طبقتان مراقبة إضافيتان
 //   (`ecommoda-worker-builder` Step 7 · Step 7-ج):
@@ -57,9 +63,9 @@
 // §CONSTANTS
 // ══════════════════════════════════════════════════════
 const TOOL_NAME      = 'order_sku_barcode_printer';
-const WORKER_VERSION = '1.3.1';
+const WORKER_VERSION = '1.4.0';
 const SECRET_GROUP   = 'warehouse_ops';
-const API_VERSION    = '2026-01';   // صريحة دايمًا — ممنوع "latest"
+const API_VERSION    = '2026-10';   // صريحة دايمًا — ممنوع "latest"
 
 // سقف بنود الأوردر في نداء واحد. أكبر أوردر في المتجر أقل من ده بفارق
 // كبير، بس القطع **بيتبلّغ** عنه في الرد (`itemsTruncated`) بدل ما يعدّي

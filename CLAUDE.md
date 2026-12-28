@@ -474,14 +474,17 @@ SHOP_DOMAIN = "6c7e1a-53.myshopify.com"
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
 | ecommoda-worker-builder | v3.8.0 |
-| ecommoda-constants | v3.1.0 |
-| shopify-graphql-helper | v1.1.0 |
+| ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
+| shopify-graphql-helper | v3.4.0 (§1B ترقية 2026-10 فقط — باقي البنود ماتراجعتش) |
 | ecommoda-tool-migration-playbook | §13 (Promote) · §الربط بـ Builds |
 
-آخر مطابقة: 24-09-2026 · `index.js` v1.3.1
+آخر مطابقة: 27-12-2026 · `index.js` v1.4.0
 🔴 معلّقة: تسجيل `order_sku_barcode_printer` في `ecommoda-constants` §7
+🟡 حقل deprecated متساب عن قصد: `ProductVariant.barcode` (`index.js` — `ORDER_FIELDS` ~444 · `variantsQuery` ~569) — على 2026-10 بيرجّع أول باركود بس؛ الهجرة لـ `barcodes` مش شرط للـ bump.
 
 ---
+
+آخر تحديث: 27-12-2026 — v1.4.0 (Shopify Admin API `2026-01` → `2026-10` — رقم الإصدار بس)
 
 آخر تحديث: 24-09-2026 — v1.3.1 (صفر تعديل منطق تشغيلي · `log-values.json` +
 `check-log-values.mjs` (Step 7) · الحارس الديناميكي في `writeLogBatch`
