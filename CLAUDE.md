@@ -474,12 +474,14 @@ SHOP_DOMAIN = "6c7e1a-53.myshopify.com"
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
 | ecommoda-worker-builder | v4.6.1 |
+| ecommoda-html-builder | **v10.7.0** (الواجهة في هب المخزن — `Order-SKU-Barcode-Printer.html` · هب v1.119.0 · 28-12-2026) |
 | ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
 | shopify-graphql-helper | v3.4.0 (§1B ترقية 2026-10 فقط — باقي البنود ماتراجعتش) |
 | ecommoda-tool-migration-playbook | §13 (Promote) · §الربط بـ Builds |
 
 آخر مطابقة: 28-12-2026 · `index.js` v1.5.0
 🔴 معلّقة: تسجيل `order_sku_barcode_printer` في `ecommoda-constants` §7
+🟡 الواجهة (html-builder v10.7.0): مربع الإدخال لسه بـ chip مثبّت (`lastEntryMode`) ومؤقّت `gap < 80 ? 150 : 400` — retrofit `unified-entry-box.md` §8 «عند أول فتح للأداة، مش في حملة»، ومربوط بتوأمة `docs/entry-twin-check.sh` مع صفحة التغليف (الـ `gap` هنا فرق زمني مقاس، مش الفرع الميت H1). 🟡 فلتر التاريخ في السجل مش معروض: `get_logs` بيقارن بيوم UTC.
 🟡 حقل deprecated متساب عن قصد: `ProductVariant.barcode` (`index.js` — `ORDER_FIELDS` ~444 · `variantsQuery` ~569) — على 2026-10 بيرجّع أول باركود بس؛ الهجرة لـ `barcodes` مش شرط للـ bump.
 
 ---
