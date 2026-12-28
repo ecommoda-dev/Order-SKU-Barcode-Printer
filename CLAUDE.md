@@ -8,7 +8,7 @@
 نص الـ SKU فوق، وتحته باركود `CODE128` بيشفّر **رقم الـ Barcode** المسجّل على
 المتغيّر في شوبيفاي. ومن v1.2.0 **بتسجّل الطباعة في D1**.
 **مين بيستخدمها:** المخزن — تجهيز **دفعة أوردرات** وإعادة طباعة ليبل ضاع.
-**الإصدار:** الـ Worker `v1.3.0` (`WORKER_VERSION` في `index.js`)
+**الإصدار:** الـ Worker `v1.5.0` (`WORKER_VERSION` في `index.js`)
 
 ```
 tool في D1  : order_sku_barcode_printer
@@ -134,11 +134,11 @@ tool في D1  : order_sku_barcode_printer   ← print · print_sku (من v1.2.0)
 | `get_order` | بنود الأوردر الفعّالة (SKU · barcode · كمية · صورة · **`variantId`+`productId`**) + `orderId`. بـ **`order=`** (الاسم) أو **`id=`** (الـ ID الرقمي — v1.1.0) | GET |
 | `search_sku` | بحث في متغيّرات المنتجات بـ SKU أو رقم باركود — **من غير أوردر**. 🔴 **الاستعلام اتصلح في v1.2.1** · ➕ **`available` و`productId` في v1.3.0** (تحت) | GET |
 | **`log_print`** | **يسجّل دفعة طباعة في D1** — صف لكل أوردر، وصف لكل صنف بدون أوردر (v1.2.0) | **POST** |
-| **`get_logs`** | صفحة من السجل (١٠٠ صف · فلترة server-side) | GET |
+| **`get_logs`** | صفحة من السجل (١٠٠ صف · فلترة server-side). **من v1.5.0** بيقبل `sortBy` (`date` · `time` · `employee` · `orderName` · `type` · `sku` · `delta`) و`sortDir` (`asc`/`desc`) — قايمة بيضاء مقفولة، أي قيمة تانية بترجع للافتراضي `timestamp DESC, id DESC` (نفس الترتيب القديم + كاسر تعادل — صفوف الدفعة الواحدة بنفس `timestamp`). `limit`/`offset` غير الرقمية بترجع لـ100/0 | GET |
 | **`get_logs_count`** | العدّ الحقيقي بنفس الفلاتر — للتصفيح | GET |
 | **`get_logs_export`** | التصدير لحد `LOG_EXPORT_MAX` + `cap`/`total`/`truncated` | GET |
 | `get_config` | `version` — الهب بيقارنه بالحد الأدنى (`barcode.min`) | GET |
-| `diag` | فحص ذاتي: المتغيّرات · بصمة السر · **D1** · OAuth · الصلاحيات | GET |
+| `diag` | فحص ذاتي: المتغيّرات · بصمة السر · **D1** · OAuth · الصلاحيات · **من v1.5.0:** `تطبيق شوبيفاي (Custom App)` · `شوبيفاي API version` (المطلوب · الفعلي) · سطرين ℹ️ `throttleStatus`/`actualQueryCost` (من غير `ok`) | GET |
 
 كلهم بيتطلّبوا `Authorization: Bearer <WORKER_SECRET>`، و`OPTIONS` بيرجّع 204.
 
@@ -473,16 +473,18 @@ SHOP_DOMAIN = "6c7e1a-53.myshopify.com"
 
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
-| ecommoda-worker-builder | v3.8.0 |
+| ecommoda-worker-builder | v4.6.1 |
 | ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
 | shopify-graphql-helper | v3.4.0 (§1B ترقية 2026-10 فقط — باقي البنود ماتراجعتش) |
 | ecommoda-tool-migration-playbook | §13 (Promote) · §الربط بـ Builds |
 
-آخر مطابقة: 27-12-2026 · `index.js` v1.4.0
+آخر مطابقة: 28-12-2026 · `index.js` v1.5.0
 🔴 معلّقة: تسجيل `order_sku_barcode_printer` في `ecommoda-constants` §7
 🟡 حقل deprecated متساب عن قصد: `ProductVariant.barcode` (`index.js` — `ORDER_FIELDS` ~444 · `variantsQuery` ~569) — على 2026-10 بيرجّع أول باركود بس؛ الهجرة لـ `barcodes` مش شرط للـ bump.
 
 ---
+
+آخر تحديث: 28-12-2026 — v1.5.0 (worker-builder v4.6.1 — حراسة `limit`/`offset` · ترتيب `get_logs` بقايمة بيضاء + كاسر تعادل · التشيك v3.2 · حارس السر الغايب (500 بدل 401) · `OAUTH_MAX_ATTEMPTS` · `extensions.cost` + سطرين التطبيق والإصدار وسطرين ℹ️ في `diag`)
 
 آخر تحديث: 27-12-2026 — v1.4.0 (Shopify Admin API `2026-01` → `2026-10` — رقم الإصدار بس)
 
